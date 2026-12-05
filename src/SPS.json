@@ -265,5 +265,7 @@
   "Whole objects disappear for a moment or pop in": "整个物体短暂消失或突然出现",
   "Lights and scene > Hide occluded objects": "灯光与场景 > 遮挡剔除",
   "Tiny far objects pop in": "远处的微小物体会突然出现",
-  "Overview > Optional: Main view micro culling (off by default)": "总览 > 可选：主视图微小物体剔除（默认关闭）"
+  "Overview > Optional: Main view micro culling (off by default)": "总览 > 可选：主视图微小物体剔除（默认关闭）",
+  "Detailed texture streaming report in SPS.log every 10 s. Only for troubleshooting. Not saved - always starts OFF.": "每 10 秒在 SPS.log 中输出详细的纹理流送报告。仅供排查问题。不保存，每次启动默认关闭。",
+  "SPS: analysis logging ON (off again after restart)": "SPS：分析日志已开启（重启后自动关闭）"
 }
