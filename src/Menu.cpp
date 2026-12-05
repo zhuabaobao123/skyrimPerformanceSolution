@@ -358,6 +358,24 @@ namespace Menu
 			Tip(a_tip);
 		}
 
+		// Textur-Build: nur Protokoll und Fadenkreuz-Pruefung (alle anderen Debug-Werkzeuge gehoeren zu fehlenden Funktionen)
+		[[maybe_unused]] void __stdcall RenderDebugTextures()
+		{
+			MenuApi::SeparatorText(T("Logging", "Protokoll"));
+			if (AtomicToggle(T("Analysis logging (costs performance)", "Analyse-Protokoll (kostet Leistung)"), Config::analysis,
+					T("Detailed texture streaming report in SPS.log every 10 s. Only for troubleshooting. Not saved - always starts OFF.",
+						"Ausführlicher Textur-Streaming-Bericht in SPS.log alle 10 s. Nur zur Fehlersuche. Wird nicht gespeichert - startet immer AUS."),
+					false) &&
+				Config::analysis.load()) {
+				Notify(T("SPS: analysis logging ON (off again after restart)", "SPS: Analyse-Protokoll AN (nach Neustart wieder aus)"));
+			}
+			if (MenuApi::Button(T("Log textures under crosshair##dbg", "Texturen unter dem Fadenkreuz protokollieren##dbg"))) {
+				TextureStream::RequestCenterProbe();
+			}
+			Tip(T("Writes the textures of the objects in the middle of the screen (path, original and current size) to SPS.log.",
+				"Schreibt die Texturen der Objekte in der Bildmitte (Pfad, Original- und aktuelle Größe) in SPS.log."));
+		}
+
 		void __stdcall RenderDebug()
 		{
 			MenuApi::TextWrapped("%s", T("For troubleshooting and tests. Nothing on this page is saved unless it says so, everything else is off again after a restart.",
@@ -733,17 +751,19 @@ namespace Menu
 			MenuApi::SeparatorText(T("Upper limit (always applies)", "Obergrenze (gilt immer)"));
 			{
 				// Obergrenze: 1K / 2K / 4K / 8K / keine (Regler ueber den Index, Anzeige als Text)
-				static constexpr float kCaps[] = { 1024.0f, 2048.0f, 4096.0f, 8192.0f, 0.0f };
-				const char*            names[] = { "1K", "2K", "4K", "8K", T("unlimited", "unbegrenzt") };
-				int                    idx = 4;
-				for (int i = 0; i < 4; ++i) {
+				// 256 und 512 seit 1.0.76 (Wunsch auf Nexus: schwache Grafikkarten / Steam Deck)
+				static constexpr float kCaps[] = { 256.0f, 512.0f, 1024.0f, 2048.0f, 4096.0f, 8192.0f, 0.0f };
+				constexpr int          kUnlimited = 6;
+				const char*            names[] = { "256", "512", "1K", "2K", "4K", "8K", T("unlimited", "unbegrenzt") };
+				int                    idx = kUnlimited;
+				for (int i = 0; i < kUnlimited; ++i) {
 					if (Config::textureStream.maxEdge == kCaps[i]) {
 						idx = i;
 					}
 				}
 				float v = static_cast<float>(idx);
-				if (MenuApi::SliderFloat(T("Max. texture size##ts", "Max. Texturgröße##ts"), &v, 0.0f, 4.0f, names[idx])) {
-					Config::textureStream.maxEdge = kCaps[std::clamp(static_cast<int>(std::lround(v)), 0, 4)];
+				if (MenuApi::SliderFloat(T("Max. texture size##ts", "Max. Texturgröße##ts"), &v, 0.0f, static_cast<float>(kUnlimited), names[idx])) {
+					Config::textureStream.maxEdge = kCaps[std::clamp(static_cast<int>(std::lround(v)), 0, kUnlimited)];
 					Config::MarkDirty();
 				}
 				Tip(T("Upper limit for all streamed textures, near ones too, independent of VRAM usage. Applied right away and when textures load. Excluded paths and the character switches above still apply.",
@@ -866,6 +886,13 @@ namespace Menu
 			return;
 		}
 		g_german = IsGerman();
+#ifdef SPS_TEXTURES_ONLY
+		// Textur-Build: nur Textur-Streaming (die uebrigen Seiten gehoeren zu nicht installierten Funktionen)
+		const std::string section = "SPS Texture Streaming/";
+		MenuApi::AddSectionItem(section + T("Texture streaming", "Textur-Streaming"), Tracked<RenderTextures>);
+		MenuApi::AddSectionItem(section + "Debug", Tracked<RenderDebugTextures>);
+		logger::info("Menu registered in SKSE Menu Framework (version {:.1f}, texture streaming only)", MenuApi::Version());
+#else
 		// Bereich im SKSE Menu Framework (links in der Liste); erst hier auswerten, dann ist SPS.json schon geladen
 		const std::string kSection = std::string(T("Skyrim Performance Solution", "Skyrim Performance Solution")) + "/";
 		MenuApi::AddSectionItem(kSection + T("Overview", "Übersicht"), Tracked<RenderOverview>);
@@ -875,5 +902,6 @@ namespace Menu
 		MenuApi::AddSectionItem(kSection + T("Help with visual issues", "Hilfe bei Bildfehlern"), Tracked<RenderHelp>);
 		MenuApi::AddSectionItem(kSection + "Debug", Tracked<RenderDebug>);
 		logger::info("Menu registered in SKSE Menu Framework (version {:.1f})", MenuApi::Version());
+#endif
 	}
 }
