@@ -39,7 +39,6 @@
   "Skips whole groups of objects in the shadow and skylighting passes when the group as a whole is already small and far enough to be culled. Same result, less work.": "在阴影和天光通道里，若整组物体整体已满足剔除条件，则整组一并跳过。结果相同，开销更低。",
   "Texture streaming": "纹理流送",
   "Textures of far objects are shrunk in VRAM and reloaded at full size when you come closer.": "远处物体的纹理在显存中降低分辨率，靠近时再以原始尺寸重新加载。",
-  "Draws identical simple meshes in sun shadows with one draw call. Small gain. Takes effect after restarting the game. Switch off again if shadows or meshes flicker.": "用一次绘制调用画出太阳阴影中完全相同的简单网格。收益较小。需重启游戏后生效。若阴影或网格闪烁，请重新关闭。",
   "Rings, earrings, eyes, teeth and small armor parts of characters a few meters away cast no shadow (invisible at that distance). Saves draw calls in crowded places. Anniversary Edition only.": "数米外的人物，其戒指、耳饰、眼睛、牙齿和小护甲部件不再投射阴影（该距离下本就看不见）。在人多的场景节省绘制调用。仅限周年版。",
   "Tiny far objects are not drawn at all. They can pop in.": "极远处的微小物体完全不绘制。可能会突然出现。",
   "Static objects (houses, rocks, trees) are drawn into the far sun shadows only when the sun or the view moves on; in between only characters and moving things are drawn. Outdoors this saves around 1,000 to 1,500 draw calls per frame and helps most on systems limited by draw calls. Far shadows shimmer less and follow the sun in small steps. Anniversary Edition only. Switch off if far shadows flicker or are missing.": "静止物体（房屋、岩石、树木）只在太阳或视野继续移动时才重新画入远景太阳阴影，其间仅绘制人物和移动物体。室外每帧可节省约 1000 至 1500 次绘制调用，对以绘制调用为瓶颈的系统收益最大。远景阴影闪烁更少，并分小步跟随太阳。仅限周年版。若远景阴影闪烁或缺失，请关闭此项。",
@@ -108,7 +107,6 @@
   "Also torch shadows##actor": "含火把阴影##actor",
   "Also leave out character shadows cast by torches and fires.": "火把和火焰投射的人物阴影同样剔除。",
   "Enabled##inst": "启用##inst",
-  "Draws identical simple meshes in sun shadows with one draw call. Small gain, off by default. Takes effect after restarting the game. Switch off again if shadows or meshes flicker.": "用一次绘制调用画出太阳阴影中完全相同的简单网格。收益较小，默认关闭。需重启游戏后生效。若阴影或网格闪烁，请重新关闭。",
   "Enabled##light": "启用##light",
   "Moving lights only search for the objects they light when they really moved.": "移动中的光源只有真的移动了才会重新搜索被照亮的物体。",
   "Min. movement": "最小移动量",
@@ -267,5 +265,8 @@
   "Tiny far objects pop in": "远处的微小物体会突然出现",
   "Overview > Optional: Main view micro culling (off by default)": "总览 > 可选：主视图微小物体剔除（默认关闭）",
   "Detailed texture streaming report in SPS.log every 10 s. Only for troubleshooting. Not saved - always starts OFF.": "每 10 秒在 SPS.log 中输出详细的纹理流送报告。仅供排查问题。不保存，每次启动默认关闭。",
-  "SPS: analysis logging ON (off again after restart)": "SPS：分析日志已开启（重启后自动关闭）"
+  "SPS: analysis logging ON (off again after restart)": "SPS：分析日志已开启（重启后自动关闭）",
+  "Draws identical simple meshes in sun shadows with one draw call. Small gain, off by default. Outdoors only (pauses in interiors). Takes effect after restarting the game. Switch off again if shadows or meshes flicker.": "用一次绘制调用画出太阳阴影中完全相同的简单网格。收益较小，默认关闭。仅室外生效（室内暂停）。需重启游戏后生效。若阴影或网格闪烁，请重新关闭。",
+  "Draws identical simple meshes in sun shadows with one draw call. Small gain. Outdoors only (pauses in interiors). Takes effect after restarting the game. Switch off again if shadows or meshes flicker.": "用一次绘制调用画出太阳阴影中完全相同的简单网格。收益较小。仅室外生效（室内暂停）。需重启游戏后生效。若阴影或网格闪烁，请重新关闭。",
+  "Far shadow cache paused: Staggered Sun Shadows in Bottled Shaders (HiZ Occlusion Culling) already redraws the far sun shadows only every few frames. Turn it off there to use this cache instead (checked again at the next loading screen).": "远景阴影缓存已暂停：Bottled Shaders（HiZ Occlusion Culling）中的 Staggered Sun Shadows 已经只每隔几帧重绘一次远景太阳阴影。请在那边关闭它以改用此缓存（下次加载画面时会重新检测）。"
 }
